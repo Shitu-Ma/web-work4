@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾花小铺 · 鲜花与绿植</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 花店配色与布局，表盘直接使用老师提供的样式 */
+    body { background:#f7f8f3; color:#203e32; }
+    a { color:inherit; text-decoration:none; }
+    section { scroll-margin-top:16px; }
+    svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .brand, .cart-link, .hero-link, h2, nav { display:flex; align-items:center; gap:9px; }
+    .brand { letter-spacing:2px; color:#205940; }
+    .brand svg { width:38px; height:44px; }
+    .brand small { color:#627966; letter-spacing:2.4px; margin-top:2px; }
+    nav { margin-left:auto; gap:30px; font-size:14px; }
+    nav a:hover { color:#24865e; }
+    .cart-link { background:#e2efe4; font-weight:bold; }
+    #cartCount { background:#266448; color:white; min-width:21px; line-height:21px; text-align:center; border-radius:15px; padding:0 5px; }
+    .hero { background:linear-gradient(90deg,#f6f6e766,transparent 58%),#ebefe1 url("images/banner.jpg") center / cover; padding:34px 44px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; font-size:11px; color:#3c6a50; }
+    .eyebrow::before { content:""; width:27px; height:1px; background:currentColor; }
+    .hero h1 { font: bold 40px/1.5 "Songti SC", SimSun, serif; letter-spacing:2px; color:#153f30; }
+    .hero-text { color:#455e4f; margin:0 0 12px; font-size:14px; }
+    .hero-link { width:max-content; gap:18px; padding:11px 22px; }
+    .hero-link, .checkout-btn, .goods-card input { background:#226247; font-weight:600; font-size:14px; }
+    .hero-link:hover, .checkout-btn:hover, .goods-card input:hover { background:#124730; }
+    h2 { font-size:19px; }
+    h2 svg { color:#307454; width:22px; height:22px; }
+    .clock-order-grid { grid-template-columns: 1fr 1.08fr; align-items:stretch; }
+    .panel, .goods-card { border-color:#e1e7dc; box-shadow:0 4px 16px #19331a06; }
+    .clock-panel { display:flex; flex-direction:column; }
+    .clock-body { display:flex; align-items:center; justify-content:space-evenly; gap:10px; margin:auto 0; }
+    .clock { margin:0; flex-shrink:0; }
+    .digital { font-size:28px; letter-spacing:1px; font-variant-numeric:tabular-nums; }
+    .date, .cart-items, .goods-desc, .summary p, .rules-grid p { color:#5d7064; font-size:13px; }
+    .time-rule { padding:8px; border-radius:8px; }
+    .offers { display:flex; justify-content:space-evenly; border-top:1px solid #e7eee6; padding-top:15px; margin-top:16px; font-size:13px; color:#566f60; }
+    .offers b, .goods-price, .summary .pay-total b { color:#b74d2c; }
+    .order-panel h2 { margin:0; }
+    .cart-items { padding:10px 0; }
+    .cart-items a { color:#226247; text-decoration:underline; text-underline-offset:3px; }
+    .summary p, .summary b { font-size:13px; }
+    .summary .pay-total p { color:#203e32; }
+    .message { text-align:center; min-height:0; }
+    .message:empty { margin:0; }
+    .goods-heading { justify-content:space-between; }
+    .goods-heading h2 { margin:0; }
+    .goods-heading a { font-size:13px; color:#286749; }
+    .goods-picture img { position:absolute; inset:0; }
+    .goods-card { display:flex; flex-direction:column; }
+    .goods-card h3 { font-size:17px; }
+    .buy { display:flex; align-items:center; justify-content:space-between; margin:auto 2px 2px; padding-top:10px; }
+    .buy input { width:auto; padding:10px 17px; border-radius:22px; }
+    .goods-price small { font-size:12px; color:#637569; font-weight:400; }
+    .rules-grid div { padding:16px; }
+    .rules-grid b { font-size:14px; }
+    .rules-grid p { line-height:1.9; }
+    .footer { color:#637569; font-size:12px; }
+    #notice:not(:empty) { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:5; background:#193d31; color:white; font-size:14px; padding:12px 20px; border-radius:24px; white-space:nowrap; pointer-events:none; }
+    @media(max-width:940px) {
+      .hero { background-image:linear-gradient(90deg,#f4f6eaea,#f4f6ea88 42%,transparent 72%),url("images/banner.jpg"); }
+      .clock-order-grid { grid-template-columns:1fr 1fr; }
+      .clock-body { flex-direction:column; }
+      .offers { flex-wrap:wrap; gap:6px 12px; }
+      .buy input { padding:10px; }
+    }
+    @media(max-width:800px) {
+      .clock-order-grid, .rules-grid { grid-template-columns:1fr; }
+      .clock-body { flex-direction:row; }
+      .hero { padding:28px; }
+      .hero h1 { font-size:32px; }
+      .goods-grid { grid-template-columns:repeat(3,1fr); gap:10px; }
+      .buy { flex-wrap:wrap; }
+      .buy input { width:100%; }
+      .goods-picture { height:150px; }
+    }
+    @media(max-width:650px) {
+      .topbar { justify-content:space-between; gap:5px; }
+      nav { display:none; }
+      .hero { padding:24px 18px; background-position:38% center; background-image:linear-gradient(90deg,#f4f6eaf7,#f4f6eaa6 54%,transparent 92%),url("images/banner.jpg"); }
+      .hero h1 { font-size:26px; letter-spacing:0; }
+      .hero-text { max-width:11em; font-size:13px; }
+      .clock-body { flex-direction:column; }
+      .digital { font-size:23px; }
+      .goods-grid { grid-template-columns:1fr; }
+      .goods-picture { height:auto; aspect-ratio:1.8; }
+      .goods-heading { flex-direction:row; align-items:center; }
+      .buy input { width:auto; padding:10px 18px; }
+      .cart-row { gap:5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 40 46" aria-hidden="true">
+          <path d="M20 23V43M20 40Q6 39 3 26Q17 28 20 40M20 35Q24 24 37 23Q34 34 20 35" fill="#a9caa1"/>
+          <path d="M12 13Q14 6 20 2Q26 6 28 13" fill="#f4b9a9"/>
+          <path d="M8 7Q16 9 20 15Q24 9 32 7Q33 23 20 24Q7 23 8 7Z" fill="#f8d2bc"/>
+        </svg>
+        <span>拾花小铺<small>SHIHUA FLORA</small></span>
+      </a>
+      <nav><a href="#goodsArea">精选花植</a><a href="#rules">优惠规则</a></nav>
+      <a class="cart-link" href="#cartArea">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+        购物车 <b id="cartCount" aria-live="polite">0</b>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">FLOWERS &amp; PLANTS</p>
+          <h1>给日常，添一束花</h1>
+          <p class="hero-text">鲜花与绿植，<span style="white-space:nowrap">每天早晚两场限时优惠。</span></p>
+          <a class="hero-link" href="#goodsArea">开始选购
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <div class="clock-order-grid">
+        <section class="panel clock-panel">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>花店时钟</h2>
+          <div class="clock-body">
+            <div class="clock" aria-hidden="true">
+              <i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+              <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i>
+              <i class="num n7">7</i><i class="num n8">8</i><i class="num n9">9</i>
+              <i class="num n10">10</i><i class="num n11">11</i><i class="num n12">12</i>
+              <i class="hand hour" id="hourHand"></i><i class="hand minute" id="minuteHand"></i>
+              <i class="hand second" id="secondHand"></i><i class="pin"></i>
+            </div>
+            <div>
+              <div class="digital" id="digitalTime"></div>
+              <div class="date" id="dateText"></div>
+              <div class="time-rule" id="timeRule"></div>
+            </div>
+          </div>
+          <div class="offers">
+            <span>09:00–11:00　<b>减 6 元</b></span>
+            <span>18:00–20:00　<b>减 4 元</b></span>
+          </div>
+        </section>
+
+        <section class="panel order-panel" id="cartArea">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>我的购物车</h2>
+          <div id="cartItems" class="cart-items"></div>
+          <div class="summary">
+            <div><p>商品总额</p><b id="goodsTotal"></b></div>
+            <div><p>配送费用</p><b id="deliveryFee"></b></div>
+            <div><p>金额优惠</p><b id="amountDiscount"></b></div>
+            <div><p>时间优惠</p><b id="timeDiscount"></b></div>
+            <div class="pay-total"><p>最终应付</p><b id="finalTotal"></b></div>
+          </div>
+          <button type="button" class="checkout-btn" onclick="checkout()">确认结算</button>
+          <div id="checkoutMessage" class="message" role="status"></div>
+        </section>
+      </div>
+
+      <section id="goodsArea">
+        <div class="goods-heading">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-8C5 14 4 8 4 4q5 1 8 5 3-4 8-5c0 4-1 10-8 10ZM8 5l4-4 4 4M12 21q0-5 9-6-2 6-9 6ZM12 21q-1-5-9-6 2 6 9 6Z"/></svg>精选花植</h2>
+          <a href="#cartArea" id="cartLink">查看购物车 ↑</a>
+        </div>
+        <div class="goods-grid" id="goodsList"></div>
+      </section>
+
+      <section class="rules panel" id="rules">
+        <h2>优惠规则</h2>
+        <div class="rules-grid">
+          <div><b>配送与满减</b><p>不足 59 元免配送费。满 59 元且不足 99 元，收取 6 元配送费。满 99 元减 10 元，免配送费。</p></div>
+          <div><b>每日限时优惠</b><p>上午 09:00 至 11:00 减 6 元。<br>晚间 18:00 至 20:00 减 4 元。</p></div>
+          <div><b>优惠可叠加</b><p>按商品总额确定配送费与满减，再扣除时间优惠。以结算时的本地时间为准，到结束时刻优惠失效。</p></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">拾花小铺 · 课堂模拟商城，不涉及真实支付</footer>
+    <div id="notice" role="status"></div>
+  </div>
+  <script>
+    // 商品数组和购物车使用相同的下标，cart[i] 保存第 i 种商品的件数。
+    const goods = [
+      { name: "粉雾郁金香", price: 59, unit: "束", image: "images/product1.jpg",
+        desc: "粉色郁金香配奶白缎带，适合送给喜欢的人。" },
+      { name: "晴日向日葵", price: 40, unit: "束", image: "images/product2.jpg",
+        desc: "金黄向日葵搭配尤加利叶，点亮餐桌一角。" },
+      { name: "桌面龟背竹", price: 29, unit: "盆", image: "images/product3.jpg",
+        desc: "舒展的绿叶配白陶盆，适合有散射光的窗边。" }
+    ];
+    const cart = [0, 0, 0];
+    let goodsTotal = 0;
+    let count = 0;
+
+    function money(value) {
+      return "¥" + value.toFixed(2);
+    }
+
+    // 根据商品数据生成卡片，避免展示价格与计算价格不一致。
+    function showGoods() {
+      let html = "";
+      for (let i = 0; i < goods.length; i++) {
+        const item = goods[i];
+        html += `
+          <article class="goods-card">
+            <div class="goods-picture"><img src="${item.image}" alt="${item.name}"></div>
+            <h3>${item.name}</h3>
+            <p class="goods-desc">${item.desc}</p>
+            <div class="buy">
+              <div class="goods-price">${money(item.price)} <small>/ ${item.unit}</small></div>
+              <input type="button" value="加入购物车" onclick="addToCart(${i})">
+            </div>
+          </article>`;
+      }
+      document.getElementById("goodsList").innerHTML = html;
+    }
+
+    let noticeTimer;
+    function addToCart(index) {
+      cart[index]++;
+      showCart();
+      const notice = document.getElementById("notice");
+      notice.textContent = goods[index].name + "已加入，购物车共 " + count + " 件";
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(function () {
+        notice.textContent = "";
+      }, 1600);
+    }
+
+    function removeItem(index) {
+      if (cart[index] > 0) {
+        cart[index]--;
+        showCart();
+      }
+    }
+
+    function showCart() {
+      document.getElementById("notice").textContent = "";
+      count = 0;
+      goodsTotal = 0;
+      let html = "";
+      for (let i = 0; i < goods.length; i++) {
+        if (cart[i] > 0) {
+          const subtotal = goods[i].price * cart[i];
+          goodsTotal += subtotal;
+          count += cart[i];
+          html += `
+            <div class="cart-row">
+              <p>${goods[i].name} × ${cart[i]}</p>
+              <b>${money(subtotal)}</b>
+              <input type="button" value="移除1件" onclick="removeItem(${i})">
+            </div>`;
+        }
+      }
+      if (count === 0) {
+        html = '购物车还是空的，<a href="#goodsArea">去挑选花植</a>';
+      }
+      document.getElementById("cartItems").innerHTML = html;
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartLink").textContent = count ? "查看购物车（" + count + " 件）↑" : "查看购物车 ↑";
+      document.getElementById("goodsTotal").textContent = money(goodsTotal);
+      document.getElementById("checkoutMessage").textContent = "";
+      showTime();
+    }
+
+    // 学号末位 2：把本地时间换算成分钟，包含起点，不包含终点。
+    function getTimeDiscount(now) {
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      if (minutes >= 9 * 60 && minutes < 11 * 60) {
+        return 6;
+      } else if (minutes >= 18 * 60 && minutes < 20 * 60) {
+        return 4;
+      }
+      return 0;
+    }
+
+    function calculateOrder(price, timeOff) {
+      let delivery = 0;
+      let amountOff = 0;
+      if (price >= 99) {
+        amountOff = 10;
+      } else if (price >= 59) {
+        delivery = 6;
+      }
+      // 空购物车不产生优惠。
+      if (price === 0) {
+        timeOff = 0;
+      }
+      const finalPrice = price + delivery - amountOff - timeOff;
+      document.getElementById("deliveryFee").textContent = money(delivery);
+      document.getElementById("amountDiscount").textContent = (amountOff ? "−" : "") + money(amountOff);
+      document.getElementById("timeDiscount").textContent = (timeOff ? "−" : "") + money(timeOff);
+      document.getElementById("finalTotal").textContent = money(finalPrice);
+    }
+
+    function checkout() {
+      const message = document.getElementById("checkoutMessage");
+      if (count === 0) {
+        message.textContent = "购物车为空，请先选择商品。";
+      } else {
+        showTime();
+        const total = document.getElementById("finalTotal").textContent;
+        message.textContent = "模拟订单已生成，共 " + count + " 件，结算金额 " + total + "。";
+      }
+    }
+
+    function twoDigits(number) {
+      return String(number).padStart(2, "0");
+    }
+
+    function showTime() {
+      const now = new Date();
+      const hour = now.getHours();
+      const minute = now.getMinutes();
+      const second = now.getSeconds();
+      document.getElementById("dateText").textContent =
+        now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日 星期" + "日一二三四五六"[now.getDay()];
+      document.getElementById("digitalTime").textContent =
+        twoDigits(hour) + ":" + twoDigits(minute) + ":" + twoDigits(second);
+
+      // 一圈为 360 度，时针每小时走 30 度，分针和秒针每格走 6 度。
+      const hourAngle = (hour % 12) * 30 + minute * 0.5;
+      const minuteAngle = minute * 6 + second * 0.1;
+      document.getElementById("hourHand").style.transform = "translateX(-50%) rotate(" + hourAngle + "deg)";
+      document.getElementById("minuteHand").style.transform = "translateX(-50%) rotate(" + minuteAngle + "deg)";
+      document.getElementById("secondHand").style.transform = "translateX(-50%) rotate(" + second * 6 + "deg)";
+
+      // 即使没有点击购物车，跨过优惠时段边界也要刷新金额。
+      const timeOff = getTimeDiscount(now);
+      document.getElementById("timeRule").textContent =
+        timeOff > 0 ? "当前下单立减 " + timeOff + " 元" : "当前不在优惠时段";
+      calculateOrder(goodsTotal, timeOff);
+    }
+
+    showGoods();
+    showCart();
+    setInterval(showTime, 1000);
+  </script>
+</body>
+</html>
+
+
